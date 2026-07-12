@@ -1,0 +1,159 @@
+import { Product, Collection, GalleryItem, Category } from "@/types";
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+
+// The backend stores "Wood Craft" as the enum value "WoodCraft" (no space).
+// Every other category value matches 1:1.
+function fromApiCategory(category: string): Category {
+  return category === "WoodCraft" ? "Wood Craft" : (category as Category);
+}
+
+type ApiImage = { url: string; order: number };
+type ApiSpec = { label: string; value: string; order: number };
+type ApiCollection = {
+  slug: string;
+  name: string;
+  tagline: string;
+  description: string;
+  image: string;
+};
+type ApiProduct = {
+  id: string;
+  code: string;
+  slug: string;
+  name: string;
+  price: number;
+  shortDescription: string;
+  description: string;
+  category: string;
+  featured: boolean;
+  images: ApiImage[];
+  specifications: ApiSpec[];
+  collection: ApiCollection | { slug: string };
+};
+type ApiGalleryItem = {
+  id: string;
+  slug: string;
+  title: string;
+  description: string;
+  date: string;
+  image: string;
+  tag: GalleryItem["tag"];
+};
+
+function mapProduct(p: ApiProduct): Product {
+  return {
+    id: p.id,
+    code: p.code,
+    slug: p.slug,
+    name: p.name,
+    price: p.price,
+    shortDescription: p.shortDescription,
+    description: p.description,
+    collection: p.collection.slug,
+    category: fromApiCategory(p.category),
+    images: (p.images ?? []).map((img) => img.url),
+    specifications: (p.specifications ?? []).map((s) => ({ label: s.label, value: s.value })),
+    featured: p.featured,
+  };
+}
+
+function mapCollection(c: ApiCollection): Collection {
+  return {
+    slug: c.slug,
+    name: c.name,
+    tagline: c.tagline,
+    description: c.description,
+    image: c.image,
+  };
+}
+
+function mapGalleryItem(g: ApiGalleryItem): GalleryItem {
+  return {
+    id: g.id,
+    slug: g.slug,
+    title: g.title,
+    description: g.description,
+    date: g.date,
+    image: g.image,
+    tag: g.tag,
+  };
+}
+
+async function apiFetch<T>(path: string, revalidateSeconds?: number): Promise<T> {
+  const res = await fetch(`${API_URL}${path}`, {
+    // Always fetch fresh data by default so edits made directly in the
+    // database (or later, an admin panel) show up immediately. Pass a
+    // revalidateSeconds value to opt a specific call into ISR-style
+    // caching once you need the performance and staleness is acceptable.
+    ...(revalidateSeconds !== undefined
+      ? { next: { revalidate: revalidateSeconds } }
+      : { cache: "no-store" as const }),
+  });
+  if (!res.ok) {
+    throw new Error(`API request failed: ${path} (${res.status})`);
+  }
+  return res.json();
+}
+
+// ---- Products ----
+
+export async function getProducts(params?: {
+  search?: string;
+  category?: string;
+  collection?: string;
+  featured?: boolean;
+}): Promise<Product[]> {
+  const query = new URLSearchParams();
+  if (params?.search) query.set("search", params.search);
+  if (params?.category && params.category !== "all") query.set("category", params.category);
+  if (params?.collection && params.collection !== "all") query.set("collection", params.collection);
+  if (params?.featured) query.set("featured", "true");
+  query.set("pageSize", "100"); // catalog is small enough to fetch in one page
+
+  const data = await apiFetch<{ items: ApiProduct[] }>(`/api/products?${query.toString()}`);
+  return data.items.map(mapProduct);
+}
+
+export async function getFeaturedProducts(): Promise<Product[]> {
+  return getProducts({ featured: true });
+}
+
+export async function getProduct(slug: string): Promise<Product | undefined> {
+  try {
+    const data = await apiFetch<ApiProduct>(`/api/products/${slug}`);
+    return mapProduct(data);
+  } catch {
+    return undefined;
+  }
+}
+
+export async function getRelatedProducts(slug: string): Promise<Product[]> {
+  const data = await apiFetch<ApiProduct[]>(`/api/products/${slug}/related`);
+  return data.map(mapProduct);
+}
+
+// ---- Collections ----
+
+export async function getCollections(): Promise<Collection[]> {
+  const data = await apiFetch<ApiCollection[]>("/api/collections");
+  return data.map(mapCollection);
+}
+
+export async function getCollection(
+  slug: string
+): Promise<(Collection & { products: Product[] }) | undefined> {
+  try {
+    const data = await apiFetch<ApiCollection & { products: ApiProduct[] }>(`/api/collections/${slug}`);
+    return { ...mapCollection(data), products: data.products.map(mapProduct) };
+  } catch {
+    return undefined;
+  }
+}
+
+// ---- Gallery ----
+
+export async function getGalleryItems(): Promise<GalleryItem[]> {
+  const data = await apiFetch<ApiGalleryItem[]>("/api/gallery");
+  return data.map(mapGalleryItem);
+}

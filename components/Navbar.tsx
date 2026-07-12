@@ -1,0 +1,145 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { HiMenu, HiX } from "react-icons/hi";
+import { cn } from "@/lib/utils";
+
+const NAV_LINKS = [
+  { href: "/", label: "Home" },
+  { href: "/products", label: "Products" },
+  { href: "/collections", label: "Collections" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/shipping", label: "Shipping & Delivery" },
+  { href: "/contact", label: "Contact Us" },
+];
+
+export default function Navbar() {
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+  }, [open]);
+
+  return (
+    <header
+      className={cn(
+        "fixed top-0 inset-x-0 z-50 transition-all duration-300",
+        scrolled
+          ? "bg-canvas/90 backdrop-blur-md border-b border-line"
+          : "bg-transparent border-b border-transparent",
+      )}
+    >
+      <nav className="container-content flex items-center justify-between h-20">
+        <Link href="/" className="flex items-baseline gap-2 group">
+          <span className="font-display text-xl sm:text-2xl tracking-wide text-ivory">
+            Rizal
+          </span>
+          <span className="font-display italic text-xl sm:text-2xl text-brass">
+            Heritage
+          </span>
+        </Link>
+
+        <ul className="hidden lg:flex items-center gap-8">
+          {NAV_LINKS.map((link) => {
+            const active =
+              link.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(link.href);
+            return (
+              <li key={link.href} className="relative">
+                <Link
+                  href={link.href}
+                  className={cn(
+                    "text-sm tracking-wide transition-colors py-2 inline-block",
+                    active ? "text-brass" : "text-ivory/80 hover:text-ivory",
+                  )}
+                >
+                  {link.label}
+                  {active && (
+                    <motion.span
+                      layoutId="nav-active"
+                      className="absolute left-0 right-0 -bottom-0.5 h-px bg-brass"
+                    />
+                  )}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="hidden lg:block">
+          <Link href="/login" className="btn-outline !px-5 !py-2.5 text-xs">
+            Login
+          </Link>
+        </div>
+
+        <button
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+          className="lg:hidden text-ivory text-2xl p-2 -mr-2"
+        >
+          {open ? <HiX /> : <HiMenu />}
+        </button>
+      </nav>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25, ease: "easeInOut" }}
+            className="lg:hidden bg-canvas border-b border-line overflow-hidden"
+          >
+            <ul className="container-content flex flex-col py-4">
+              {NAV_LINKS.map((link) => {
+                const active =
+                  link.href === "/"
+                    ? pathname === "/"
+                    : pathname.startsWith(link.href);
+                return (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className={cn(
+                        "block py-3 text-base border-b border-line/60",
+                        active ? "text-brass" : "text-ivory/85",
+                      )}
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                );
+              })}
+              <li>
+                <Link
+                  href="/login"
+                  className="block py-3 text-base text-ivory/85"
+                >
+                  Login
+                </Link>
+              </li>
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}

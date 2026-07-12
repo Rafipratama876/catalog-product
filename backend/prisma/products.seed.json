@@ -1,0 +1,364 @@
+[
+  {
+    "id": "1",
+    "code": "RH-001",
+    "slug": "sultan-lounge-chair",
+    "name": "Sultan Lounge Chair",
+    "price": 4850000,
+    "shortDescription": "Hand-carved teak lounge chair with woven cane back.",
+    "description": "The Sultan Lounge Chair reinterprets a 1950s Jepara silhouette in solid teak. Each backrest is woven by hand from natural rattan cane, and the frame is joined using traditional mortise-and-tenon technique — no screws in the visible structure. Finished with a low-sheen oil that deepens with age.",
+    "collection": "heritage-collection",
+    "category": "Furniture",
+    "images": [
+      "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?q=80&w=1600&auto=format&fit=crop"
+    ],
+    "specifications": [
+      {
+        "label": "Material",
+        "value": "Solid teak, natural rattan cane"
+      },
+      {
+        "label": "Dimensions",
+        "value": "72 x 80 x 95 cm"
+      },
+      {
+        "label": "Finish",
+        "value": "Hand-rubbed oil"
+      },
+      {
+        "label": "Origin",
+        "value": "Jepara, Central Java"
+      },
+      {
+        "label": "Lead time",
+        "value": "3–4 weeks, made to order"
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": "2",
+    "code": "RH-002",
+    "slug": "ratu-console-table",
+    "name": "Ratu Console Table",
+    "price": 6200000,
+    "shortDescription": "Slim mahogany console with brass inlay detailing.",
+    "description": "A narrow console built for entryways and hallways, featuring a hand-inlaid brass line that traces the edge of the top. The tapered legs are shaped and sanded entirely by hand, a technique passed down through three generations of the same workshop.",
+    "collection": "heritage-collection",
+    "category": "Furniture",
+    "images": [
+      "https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1615529182904-14819c35db37?q=80&w=1600&auto=format&fit=crop"
+    ],
+    "specifications": [
+      {
+        "label": "Material",
+        "value": "Solid mahogany, brass inlay"
+      },
+      {
+        "label": "Dimensions",
+        "value": "120 x 35 x 78 cm"
+      },
+      {
+        "label": "Finish",
+        "value": "Matte lacquer"
+      },
+      {
+        "label": "Origin",
+        "value": "Jepara, Central Java"
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": "3",
+    "code": "RH-003",
+    "slug": "kapal-dining-table",
+    "name": "Kapal Dining Table",
+    "price": 12500000,
+    "shortDescription": "Reclaimed boat-wood dining table, seats eight.",
+    "description": "Built from reclaimed teak fishing-boat timber sourced from decommissioned vessels along the north coast of Java. Every plank carries its own weathering and nail-hole history, arranged into a single stable top by our senior joiners.",
+    "collection": "furniture",
+    "category": "Furniture",
+    "images": [
+      "https://images.unsplash.com/photo-1617806118233-18e1de247200?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1533090161767-e6ffed986c88?q=80&w=1600&auto=format&fit=crop"
+    ],
+    "specifications": [
+      {
+        "label": "Material",
+        "value": "Reclaimed teak (boat wood)"
+      },
+      {
+        "label": "Dimensions",
+        "value": "220 x 95 x 76 cm"
+      },
+      {
+        "label": "Seats",
+        "value": "8 people"
+      },
+      {
+        "label": "Finish",
+        "value": "Natural wax"
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": "4",
+    "code": "RH-004",
+    "slug": "candi-relief-panel",
+    "name": "Candi Relief Panel",
+    "price": 3200000,
+    "shortDescription": "Hand-carved wall panel inspired by temple reliefs.",
+    "description": "A wall-mounted relief panel carved by hand in low relief, drawing on motifs found in the stone reliefs of Central Java's ninth-century temples. Mounted on a floating frame ready to hang.",
+    "collection": "wood-craft",
+    "category": "Wood Craft",
+    "images": [
+      "https://images.unsplash.com/photo-1610701596007-11502861dcfa?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1541961017774-22349e4a1262?q=80&w=1600&auto=format&fit=crop"
+    ],
+    "specifications": [
+      {
+        "label": "Material",
+        "value": "Solid suar wood"
+      },
+      {
+        "label": "Dimensions",
+        "value": "90 x 60 x 4 cm"
+      },
+      {
+        "label": "Mount",
+        "value": "Floating wall bracket included"
+      }
+    ]
+  },
+  {
+    "id": "5",
+    "code": "RH-005",
+    "slug": "cakra-mirror",
+    "name": "Cakra Wall Mirror",
+    "price": 2450000,
+    "shortDescription": "Round mirror framed in hand-hammered brass.",
+    "description": "A circular mirror set inside a frame of hand-hammered brass, its surface left slightly uneven so light catches differently through the day. Made by a fourth-generation metalsmith family in Boyolali.",
+    "collection": "decoration",
+    "category": "Decoration",
+    "images": [
+      "https://images.unsplash.com/photo-1618220179428-22790b461013?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1616627981047-1af5eb0f1a97?q=80&w=1600&auto=format&fit=crop"
+    ],
+    "specifications": [
+      {
+        "label": "Material",
+        "value": "Hand-hammered brass, mirror glass"
+      },
+      {
+        "label": "Diameter",
+        "value": "60 cm"
+      },
+      {
+        "label": "Origin",
+        "value": "Boyolali, Central Java"
+      }
+    ]
+  },
+  {
+    "id": "6",
+    "code": "RH-006",
+    "slug": "batik-cushion-set",
+    "name": "Batik Cushion Set",
+    "price": 890000,
+    "shortDescription": "Set of two cushions in hand-stamped batik cotton.",
+    "description": "Two cushion covers stamped by hand using traditional copper batik tools, then dyed in small indigo and sogan-brown batches. Each piece carries slight variation, a signature of the hand-stamping process.",
+    "collection": "traditional",
+    "category": "Decoration",
+    "images": [
+      "https://images.unsplash.com/photo-1600166898405-da9535204843?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1600&auto=format&fit=crop"
+    ],
+    "specifications": [
+      {
+        "label": "Material",
+        "value": "100% cotton, natural dye"
+      },
+      {
+        "label": "Set",
+        "value": "2 covers, 45 x 45 cm"
+      },
+      {
+        "label": "Care",
+        "value": "Hand wash cold"
+      }
+    ]
+  },
+  {
+    "id": "7",
+    "code": "RH-007",
+    "slug": "loka-bookshelf",
+    "name": "Loka Open Bookshelf",
+    "price": 7400000,
+    "shortDescription": "Modular teak shelving with asymmetric compartments.",
+    "description": "An open-frame bookshelf with deliberately asymmetric compartments, designed to hold books, ceramics, and small sculpture without feeling like storage furniture. Built in solid teak with a natural oil finish.",
+    "collection": "furniture",
+    "category": "Furniture",
+    "images": [
+      "https://images.unsplash.com/photo-1594620302200-9a762244a156?q=80&w=1600&auto=format&fit=crop"
+    ],
+    "specifications": [
+      {
+        "label": "Material",
+        "value": "Solid teak"
+      },
+      {
+        "label": "Dimensions",
+        "value": "160 x 35 x 190 cm"
+      },
+      {
+        "label": "Finish",
+        "value": "Natural oil"
+      }
+    ]
+  },
+  {
+    "id": "8",
+    "code": "RH-008",
+    "slug": "sena-carved-bowl",
+    "name": "Sena Carved Bowl",
+    "price": 650000,
+    "shortDescription": "Turned and hand-carved bowl from single timber block.",
+    "description": "Turned on a manual lathe from a single block of mango wood, then finished with a shallow hand-carved rim pattern. No two bowls share the exact same grain.",
+    "collection": "wood-craft",
+    "category": "Wood Craft",
+    "images": [
+      "https://images.unsplash.com/photo-1578500494198-246f612d3b3d?q=80&w=1600&auto=format&fit=crop"
+    ],
+    "specifications": [
+      {
+        "label": "Material",
+        "value": "Solid mango wood"
+      },
+      {
+        "label": "Dimensions",
+        "value": "28 cm diameter, 10 cm height"
+      },
+      {
+        "label": "Finish",
+        "value": "Food-safe oil"
+      }
+    ]
+  },
+  {
+    "id": "9",
+    "code": "RH-009",
+    "slug": "warisan-daybed",
+    "name": "Warisan Daybed",
+    "price": 9800000,
+    "shortDescription": "Teak daybed with woven cane panel and bolster.",
+    "description": "A generously proportioned daybed built for verandas and reading corners, with a woven cane panel set into a solid teak frame. Comes with a matching bolster in natural linen.",
+    "collection": "heritage-collection",
+    "category": "Furniture",
+    "images": [
+      "https://images.unsplash.com/photo-1631679706909-1844bbd07221?q=80&w=1600&auto=format&fit=crop"
+    ],
+    "specifications": [
+      {
+        "label": "Material",
+        "value": "Solid teak, rattan cane, linen"
+      },
+      {
+        "label": "Dimensions",
+        "value": "200 x 90 x 70 cm"
+      },
+      {
+        "label": "Finish",
+        "value": "Hand-rubbed oil"
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "code": "RH-010",
+    "slug": "ikat-throw",
+    "name": "Ikat Woven Throw",
+    "price": 1150000,
+    "shortDescription": "Handwoven ikat throw in natural cotton.",
+    "description": "Woven on a backstrap loom using the traditional ikat resist-dye method, where yarns are tied and dyed before weaving to create the pattern. Each throw takes roughly two weeks to complete.",
+    "collection": "traditional",
+    "category": "Decoration",
+    "images": [
+      "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1600&auto=format&fit=crop"
+    ],
+    "specifications": [
+      {
+        "label": "Material",
+        "value": "100% handwoven cotton"
+      },
+      {
+        "label": "Dimensions",
+        "value": "150 x 200 cm"
+      },
+      {
+        "label": "Origin",
+        "value": "Sumba, East Nusa Tenggara"
+      }
+    ]
+  },
+  {
+    "id": "11",
+    "code": "RH-011",
+    "slug": "aksara-side-table",
+    "name": "Aksara Side Table",
+    "price": 2100000,
+    "shortDescription": "Petite side table with carved Javanese script motif.",
+    "description": "A round side table finished with a subtle carved border inspired by classical Javanese script, sanded flush so the motif is felt more than seen. Sized for beside a sofa or bed.",
+    "collection": "wood-craft",
+    "category": "Furniture",
+    "images": [
+      "https://images.unsplash.com/photo-1592078615290-033ee584e267?q=80&w=1600&auto=format&fit=crop"
+    ],
+    "specifications": [
+      {
+        "label": "Material",
+        "value": "Solid mahogany"
+      },
+      {
+        "label": "Dimensions",
+        "value": "45 x 45 x 50 cm"
+      },
+      {
+        "label": "Finish",
+        "value": "Matte lacquer"
+      }
+    ]
+  },
+  {
+    "id": "12",
+    "code": "RH-012",
+    "slug": "gapura-room-divider",
+    "name": "Gapura Room Divider",
+    "price": 5600000,
+    "shortDescription": "Folding screen with pierced-carving gateway motif.",
+    "description": "A three-panel folding screen with pierced carving referencing the split gateways (gapura) found at the entrance of Javanese temple complexes. Functions as both a room divider and a sculptural object.",
+    "collection": "heritage-collection",
+    "category": "Decoration",
+    "images": [
+      "https://images.unsplash.com/photo-1615874959474-d609969a20ed?q=80&w=1600&auto=format&fit=crop"
+    ],
+    "specifications": [
+      {
+        "label": "Material",
+        "value": "Solid teak, pierced carving"
+      },
+      {
+        "label": "Dimensions",
+        "value": "150 x 2 x 180 cm (3 panels)"
+      },
+      {
+        "label": "Finish",
+        "value": "Natural oil"
+      }
+    ]
+  }
+]
