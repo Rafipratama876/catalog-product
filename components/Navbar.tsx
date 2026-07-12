@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { HiMenu, HiX } from "react-icons/hi";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/components/AuthProvider";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -18,6 +19,7 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const pathname = usePathname();
+  const { user, isLoading, logout } = useAuth();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -83,10 +85,28 @@ export default function Navbar() {
           })}
         </ul>
 
-        <div className="hidden lg:block">
-          <Link href="/login" className="btn-outline !px-5 !py-2.5 text-xs">
-            Login
-          </Link>
+        <div className="hidden lg:flex items-center gap-3">
+          {!isLoading && user ? (
+            <>
+              <span className="text-sm text-ivory/80">Hi, {user.name.split(" ")[0]}</span>
+              <button
+                type="button"
+                onClick={logout}
+                className="btn-outline !px-5 !py-2.5 text-xs"
+              >
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <Link href="/login" className="btn-outline !px-5 !py-2.5 text-xs">
+                Login
+              </Link>
+              <Link href="/register" className="btn-primary !px-5 !py-2.5 text-xs">
+                Register
+              </Link>
+            </>
+          )}
         </div>
 
         <button
@@ -129,12 +149,30 @@ export default function Navbar() {
                 );
               })}
               <li>
-                <Link
-                  href="/login"
-                  className="block py-3 text-base text-ivory/85"
-                >
-                  Login
-                </Link>
+                {!isLoading && user ? (
+                  <button
+                    type="button"
+                    onClick={logout}
+                    className="block py-3 text-base text-ivory/85 w-full text-left"
+                  >
+                    Logout ({user.name.split(" ")[0]})
+                  </button>
+                ) : (
+                  <>
+                    <Link
+                      href="/login"
+                      className="block py-3 text-base text-ivory/85"
+                    >
+                      Login
+                    </Link>
+                    <Link
+                      href="/register"
+                      className="block py-3 text-base text-ivory/85"
+                    >
+                      Register
+                    </Link>
+                  </>
+                )}
               </li>
             </ul>
           </motion.div>

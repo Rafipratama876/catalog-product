@@ -1,4 +1,4 @@
-import { Product, Collection, GalleryItem, Category } from "@/types";
+import { Product, Collection, GalleryItem, Category, AuthUser } from "@/types";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
 
@@ -156,4 +156,48 @@ export async function getCollection(
 export async function getGalleryItems(): Promise<GalleryItem[]> {
   const data = await apiFetch<ApiGalleryItem[]>("/api/gallery");
   return data.map(mapGalleryItem);
+}
+
+// ---- Auth ----
+
+type AuthResponse = { token: string; user: AuthUser };
+
+async function authFetch<T>(path: string, options: RequestInit = {}): Promise<T> {
+  const res = await fetch(`${API_URL}${path}`, {
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    throw new Error(data.error || `Request failed (${res.status})`);
+  }
+  return data;
+}
+
+export async function login(email: string, password: string): Promise<AuthResponse> {
+  return authFetch<AuthResponse>("/api/auth/login", {
+    method: "POST",
+    body: JSON.stringify({ email, password }),
+  });
+}
+
+export async function register(data: {
+  name: string;
+  email: string;
+  password: string;
+  phone?: string;
+}): Promise<AuthResponse> {
+  return authFetch<AuthResponse>("/api/auth/register", {
+    method: "POST",
+    body: JSON.stringify(data),
+  });
+}
+
+export async function getMe(token: string): Promise<AuthUser> {
+  return authFetch<AuthUser>("/api/auth/me", {
+    headers: { Authorization: `Bearer ${token}` },
+  });
 }

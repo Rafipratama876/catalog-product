@@ -17,6 +17,7 @@ const COLUMNS = [
       { href: "/shipping", label: "Shipping & Delivery" },
       { href: "/contact", label: "Contact Us" },
       { href: "/login", label: "Login" },
+      { href: "/register", label: "Register" },
     ],
   },
 ];
