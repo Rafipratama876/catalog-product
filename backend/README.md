@@ -115,11 +115,17 @@ password: Admin123!
 
 Log in via `POST /api/auth/login` to get a token, then send it as `Authorization: Bearer <token>`.
 
-## Connecting the Next.js frontend
+## Frontend integration
 
-The frontend currently reads from `lib/products.ts` / `lib/collections.ts` / `lib/gallery.ts`.
-To point it at this API instead, replace those functions with `fetch` calls to
-`process.env.NEXT_PUBLIC_API_URL` (e.g. `http://localhost:4000/api/products`) — the response
-shapes match the existing `Product`, `Collection`, and `GalleryItem` types (with `images` and
-`specifications` as arrays of `{ url }` / `{ label, value }`, same as before). This keeps the UI
+The frontend is already connected via `lib/api.ts`, which fetches from this API and maps the
+responses back into the existing `Product`, `Collection`, and `GalleryItem` shapes so the UI
+components didn't need to change. It reads the API's base URL from `process.env.API_URL`
+(server-side only, not exposed to the browser — every fetch happens in a Server Component):
+
+- Running the frontend with `npm run dev` locally: set `API_URL` in `.env.local` (see
+  `.env.local.example` at the project root), pointing at wherever this backend is reachable
+  (e.g. `http://localhost:4000`).
+- Running both via `docker compose`: already wired up in the root `docker-compose.yml` as
+  `http://backend:4000` — Docker's internal DNS resolves `backend` to this service's container,
+  which is why it must NOT be `localhost` there.
 components unchanged.

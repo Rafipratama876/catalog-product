@@ -3,12 +3,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Breadcrumb from "@/components/Breadcrumb";
 import ProductCard from "@/components/ProductCard";
-import { getCollections, getCollection } from "@/lib/collections";
+import { getCollection } from "@/lib/collections";
 
-export async function generateStaticParams() {
-  const collections = await getCollections();
-  return collections.map((c) => ({ slug: c.slug }));
-}
+// Rendered per-request (not pre-generated at build time) — see
+// app/products/[slug]/page.tsx for why.
 
 export async function generateMetadata({
   params,

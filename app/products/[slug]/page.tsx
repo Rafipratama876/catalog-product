@@ -6,14 +6,14 @@ import ProductGallery from "@/components/ProductGallery";
 import WhatsAppOrderButton from "@/components/WhatsAppOrderButton";
 import ProductCard from "@/components/ProductCard";
 import SectionHeading from "@/components/SectionHeading";
-import { getProducts, getProduct, getRelatedProducts } from "@/lib/products";
+import { getProduct, getRelatedProducts } from "@/lib/products";
 import { getCollection } from "@/lib/collections";
 import { formatIDR } from "@/lib/utils";
 
-export async function generateStaticParams() {
-  const products = await getProducts();
-  return products.map((p) => ({ slug: p.slug }));
-}
+// Rendered per-request (not pre-generated at build time) since product
+// data comes from a live database and the API isn't reachable during
+// `docker compose build` — see app/products/[slug]/loading.tsx for the
+// instant navigation feedback in the meantime.
 
 export async function generateMetadata({
   params,
