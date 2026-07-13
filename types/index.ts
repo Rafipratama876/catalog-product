@@ -23,6 +23,14 @@ export type Product = {
   featured?: boolean;
 };
 
+export type AuthUser = {
+  id: string;
+  name: string;
+  email: string;
+  phone?: string;
+  role: "CUSTOMER" | "ADMIN";
+};
+
 export type GalleryItem = {
   id: string;
   slug: string;

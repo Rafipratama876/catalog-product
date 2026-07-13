@@ -119,13 +119,22 @@ Log in via `POST /api/auth/login` to get a token, then send it as `Authorization
 
 The frontend is already connected via `lib/api.ts`, which fetches from this API and maps the
 responses back into the existing `Product`, `Collection`, and `GalleryItem` shapes so the UI
-components didn't need to change. It reads the API's base URL from `process.env.API_URL`
-(server-side only, not exposed to the browser — every fetch happens in a Server Component):
+components didn't need to change. It uses **two** base URLs, because product/collection/gallery
+data is fetched server-side while auth (login/register/getMe) is called from the browser:
 
-- Running the frontend with `npm run dev` locally: set `API_URL` in `.env.local` (see
-  `.env.local.example` at the project root), pointing at wherever this backend is reachable
-  (e.g. `http://localhost:4000`).
-- Running both via `docker compose`: already wired up in the root `docker-compose.yml` as
-  `http://backend:4000` — Docker's internal DNS resolves `backend` to this service's container,
-  which is why it must NOT be `localhost` there.
-components unchanged.
+| Variable | Used by | Must be reachable from |
+|---|---|---|
+| `API_URL` | Server Components (products, collections, gallery) | Inside the frontend container |
+| `NEXT_PUBLIC_API_URL` | Client-side auth calls in `AuthProvider.tsx` | The user's browser |
+
+- Running the frontend with `npm run dev` locally: set both in `.env.local` (see
+  `.env.local.example` at the project root) — typically both `http://localhost:4000`.
+- Running both via `docker compose`: already wired up in the root `docker-compose.yml` — `API_URL`
+  is `http://backend:4000` (Docker's internal DNS resolves `backend` to this service's container;
+  using `localhost` here would point at the frontend container itself), while
+  `NEXT_PUBLIC_API_URL` defaults to `http://localhost:4000` (works locally because this service's
+  port is published to the host) and should become your public API URL once deployed — see the
+  deployment guide for using Nginx to expose it at `https://yourdomain.com/api`.
+
+Note that `NEXT_PUBLIC_API_URL` is baked into the frontend's JS bundle at build time — changing it
+requires `docker compose build frontend` again, not just a restart.

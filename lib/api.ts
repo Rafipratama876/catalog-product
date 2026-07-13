@@ -1,11 +1,17 @@
-import { Product, Collection, GalleryItem, Category } from "@/types";
+import { Product, Collection, GalleryItem, Category, AuthUser } from "@/types";
 
-// Server-only env var — every fetch in this file runs in a Server
-// Component, never in the browser, so this doesn't need the NEXT_PUBLIC_
-// prefix. That also means it's read fresh at runtime instead of being
-// baked into the JS bundle at build time — change it and just restart
-// the container, no rebuild needed.
+// Used by Server Components (products, collections, gallery) — these run
+// inside the Docker container, so this must resolve on Docker's internal
+// network (e.g. http://backend:4000), never "localhost".
 const API_URL = process.env.API_URL || "http://localhost:4000";
+
+// Used by client-side auth calls in AuthProvider.tsx — these run in the
+// user's browser, so this must be a URL the browser can actually reach:
+// http://localhost:4000 works for local docker-compose testing (the port
+// is published to the host), but must be the public API URL/reverse-proxy
+// path (e.g. https://yourdomain.com/api) once deployed. Baked in at build
+// time, so changing it requires a rebuild — see docker-compose.yml.
+const BROWSER_API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
 
 // The backend stores "Wood Craft" as the enum value "WoodCraft" (no space).
 // Every other category value matches 1:1.
@@ -161,4 +167,48 @@ export async function getCollection(
 export async function getGalleryItems(): Promise<GalleryItem[]> {
   const data = await apiFetch<ApiGalleryItem[]>("/api/gallery");
   return data.map(mapGalleryItem);
+}
+
+// ---- Auth ----
+
+type AuthResponse = { token: string; user: AuthUser };
+
+async function authFetch<T>(path: string, options: RequestInit = {}): Promise<T> {
+  const res = await fetch(`${BROWSER_API_URL}${path}`, {
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    throw new Error(data.error || `Request failed (${res.status})`);
+  }
+  return data;
+}
+
+export async function login(email: string, password: string): Promise<AuthResponse> {
+  return authFetch<AuthResponse>("/api/auth/login", {
+    method: "POST",
+    body: JSON.stringify({ email, password }),
+  });
+}
+
+export async function register(data: {
+  name: string;
+  email: string;
+  password: string;
+  phone?: string;
+}): Promise<AuthResponse> {
+  return authFetch<AuthResponse>("/api/auth/register", {
+    method: "POST",
+    body: JSON.stringify(data),
+  });
+}
+
+export async function getMe(token: string): Promise<AuthUser> {
+  return authFetch<AuthUser>("/api/auth/me", {
+    headers: { Authorization: `Bearer ${token}` },
+  });
 }

@@ -3,34 +3,44 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { HiOutlineMail, HiOutlineLockClosed, HiOutlineUser, HiOutlinePhone, HiEye, HiEyeOff } from "react-icons/hi";
+import {
+  HiOutlineMail,
+  HiOutlineLockClosed,
+  HiOutlineUser,
+  HiOutlinePhone,
+  HiEye,
+  HiEyeOff,
+} from "react-icons/hi";
 import Breadcrumb from "@/components/Breadcrumb";
 import Reveal from "@/components/Reveal";
 import { Spinner } from "@/components/Skeletons";
-import { registerUser } from "@/lib/auth";
+import { useAuth } from "@/components/AuthProvider";
 
 export default function RegisterPage() {
   const router = useRouter();
+  const { register } = useAuth();
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [form, setForm] = useState({ name: "", email: "", phone: "", password: "" });
+  const [error, setError] = useState("");
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
-    setError(null);
-
+    setError("");
     try {
-      await registerUser({
-        name: form.name,
-        email: form.email,
-        phone: form.phone || undefined,
-        password: form.password,
+      await register({
+        name,
+        email,
+        password,
+        phone: phone.trim() || undefined,
       });
       router.push("/products");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to create account");
+      setError(err instanceof Error ? err.message : "Registration failed. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -42,15 +52,22 @@ export default function RegisterPage() {
 
       <div className="max-w-md mx-auto">
         <Reveal className="text-center mb-10">
-          <p className="eyebrow mb-3">Create Account</p>
-          <h1 className="font-display text-4xl text-ivory">Register</h1>
+          <p className="eyebrow mb-3">Customer Access</p>
+          <h1 className="font-display text-4xl text-ivory">Create Account</h1>
           <p className="text-muted mt-3 text-sm">
-            Sign up to save your details for future orders and faster checkout.
+            Register to save your details for future orders. Browsing the
+            catalog never requires an account.
           </p>
         </Reveal>
 
         <Reveal delay={0.08} className="label-frame bg-surface p-8">
           <form onSubmit={handleSubmit} className="space-y-5">
+            {error && (
+              <p className="text-sm text-red-400 bg-red-400/10 border border-red-400/20 px-4 py-3">
+                {error}
+              </p>
+            )}
+
             <div>
               <label htmlFor="name" className="eyebrow block mb-2">
                 Full Name
@@ -61,8 +78,9 @@ export default function RegisterPage() {
                   id="name"
                   type="text"
                   required
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  minLength={2}
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
                   placeholder="Your name"
                   className="w-full bg-canvas border border-line pl-11 pr-4 py-3.5 text-sm text-ivory placeholder:text-muted focus:border-brass outline-none transition-colors"
                 />
@@ -79,8 +97,8 @@ export default function RegisterPage() {
                   id="email"
                   type="email"
                   required
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
                   className="w-full bg-canvas border border-line pl-11 pr-4 py-3.5 text-sm text-ivory placeholder:text-muted focus:border-brass outline-none transition-colors"
                 />
@@ -89,16 +107,16 @@ export default function RegisterPage() {
 
             <div>
               <label htmlFor="phone" className="eyebrow block mb-2">
-                Phone Number
+                Phone <span className="text-muted font-normal">(optional)</span>
               </label>
               <div className="relative">
                 <HiOutlinePhone className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
                 <input
                   id="phone"
                   type="tel"
-                  value={form.phone}
-                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  placeholder="08xxxxxxxxxx"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="+62 812-3456-7890"
                   className="w-full bg-canvas border border-line pl-11 pr-4 py-3.5 text-sm text-ivory placeholder:text-muted focus:border-brass outline-none transition-colors"
                 />
               </div>
@@ -114,9 +132,10 @@ export default function RegisterPage() {
                   id="password"
                   type={showPassword ? "text" : "password"}
                   required
-                  value={form.password}
-                  onChange={(e) => setForm({ ...form, password: e.target.value })}
-                  placeholder="••••••••"
+                  minLength={6}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="At least 6 characters"
                   className="w-full bg-canvas border border-line pl-11 pr-11 py-3.5 text-sm text-ivory placeholder:text-muted focus:border-brass outline-none transition-colors"
                 />
                 <button
@@ -130,9 +149,11 @@ export default function RegisterPage() {
               </div>
             </div>
 
-            {error ? <p className="text-sm text-red-400">{error}</p> : null}
-
-            <button type="submit" disabled={loading} className="btn-primary w-full !py-4 disabled:opacity-60">
+            <button
+              type="submit"
+              disabled={loading}
+              className="btn-primary w-full !py-4 disabled:opacity-60"
+            >
               {loading ? <Spinner /> : "Create Account"}
             </button>
           </form>
@@ -141,7 +162,7 @@ export default function RegisterPage() {
         <p className="text-center text-sm text-muted mt-8">
           Already have an account?{" "}
           <Link href="/login" className="text-brass hover:text-ivory transition-colors">
-            Log in here →
+            Log in →
           </Link>
         </p>
       </div>

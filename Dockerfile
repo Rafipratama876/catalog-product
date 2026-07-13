@@ -10,6 +10,13 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
+# Only used by the client-side auth calls (login/register/getMe) — must be
+# a URL the browser can reach. Baked into the JS bundle at build time, so
+# changing it requires rebuilding this image, unlike the server-only
+# API_URL env var set at runtime in docker-compose.yml.
+ARG NEXT_PUBLIC_API_URL
+ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
+
 RUN npm run build
 
 # ---- Production ----

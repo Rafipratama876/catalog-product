@@ -62,6 +62,14 @@ services:
   frontend:
     build:
       context: .
+      args:
+        # Baked in at build time, for browser-side auth calls (login,
+        # register). Must be reachable from the USER'S BROWSER, not from
+        # inside Docker — localhost:4000 works here because the backend's
+        # port is published to the host below. Once deployed behind a
+        # domain/reverse proxy, set this to e.g. https://yourdomain.com/api
+        # in your root .env and rebuild.
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
     container_name: rizal-heritage-frontend
     restart: unless-stopped
     depends_on:
@@ -70,6 +78,8 @@ services:
       # "backend" is the service name above — Docker's internal DNS
       # resolves it to that container's IP on this network. Using
       # "localhost" here would point at the frontend container itself.
+      # Used server-side only (Server Components fetching products/
+      # collections/gallery), so this is safe to keep internal.
       API_URL: http://backend:4000
     ports:
       - "3000:3000"
