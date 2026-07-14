@@ -3,8 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { HiOutlineShoppingBag } from "react-icons/hi";
 import { Product } from "@/types";
 import { formatIDR } from "@/lib/utils";
+import { useCart } from "@/components/CartProvider";
 
 export default function ProductCard({
   product,
@@ -13,6 +15,14 @@ export default function ProductCard({
   product: Product;
   index?: number;
 }) {
+  const { addItem } = useCart();
+
+  function handleQuickAdd(e: React.MouseEvent) {
+    e.preventDefault();
+    e.stopPropagation();
+    addItem(product, 1);
+  }
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -32,6 +42,14 @@ export default function ProductCard({
           <span className="absolute top-3 left-3 font-mono text-[10px] tracking-widest2 text-brass bg-canvas/80 px-2 py-1">
             {product.code}
           </span>
+          <button
+            type="button"
+            aria-label={`Add ${product.name} to cart`}
+            onClick={handleQuickAdd}
+            className="absolute bottom-3 right-3 w-9 h-9 flex items-center justify-center bg-canvas/90 text-ivory hover:bg-brass hover:text-canvas transition-colors opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+          >
+            <HiOutlineShoppingBag className="text-base" />
+          </button>
         </div>
         <div className="mt-4 flex items-start justify-between gap-3">
           <div>

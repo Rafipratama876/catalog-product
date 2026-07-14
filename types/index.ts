@@ -40,3 +40,19 @@ export type GalleryItem = {
   image: string;
   tag: "Exhibition" | "Visit" | "Event" | "Workshop" | "Showcase";
 };
+
+export type CartItem = {
+  id: string; // cart item id (server), or productId for a not-yet-synced guest item
+  productId: string;
+  slug: string;
+  name: string;
+  price: number;
+  image: string | null;
+  quantity: number;
+};
+
+export type Cart = {
+  items: CartItem[];
+  totalItems: number;
+  totalPrice: number;
+};

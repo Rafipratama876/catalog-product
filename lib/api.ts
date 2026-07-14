@@ -1,4 +1,4 @@
-import { Product, Collection, GalleryItem, Category, AuthUser } from "@/types";
+import { Product, Collection, GalleryItem, Category, AuthUser, Cart } from "@/types";
 
 // Used by Server Components (products, collections, gallery) — these run
 // inside the Docker container, so this must resolve on Docker's internal
@@ -211,4 +211,90 @@ export async function getMe(token: string): Promise<AuthUser> {
   return authFetch<AuthUser>("/api/auth/me", {
     headers: { Authorization: `Bearer ${token}` },
   });
+}
+
+// ---- Cart ----
+// All cart calls run in the browser (triggered by "Add to cart" clicks,
+// the cart drawer, etc.), so — like auth — they use BROWSER_API_URL and
+// require the caller to pass a bearer token explicitly.
+
+type ApiCartItem = {
+  id: string;
+  quantity: number;
+  product: {
+    id: string;
+    slug: string;
+    code: string;
+    name: string;
+    price: number;
+    image: string | null;
+  };
+};
+type ApiCart = { id: string; items: ApiCartItem[]; totalItems: number; totalPrice: number };
+
+function mapCart(c: ApiCart): Cart {
+  return {
+    items: c.items.map((item) => ({
+      id: item.id,
+      productId: item.product.id,
+      slug: item.product.slug,
+      name: item.product.name,
+      price: item.product.price,
+      image: item.product.image,
+      quantity: item.quantity,
+    })),
+    totalItems: c.totalItems,
+    totalPrice: c.totalPrice,
+  };
+}
+
+function withAuth(token: string): RequestInit {
+  return { headers: { Authorization: `Bearer ${token}` } };
+}
+
+export async function getCart(token: string): Promise<Cart> {
+  const data = await authFetch<ApiCart>("/api/cart", withAuth(token));
+  return mapCart(data);
+}
+
+export async function addCartItem(
+  token: string,
+  productId: string,
+  quantity = 1
+): Promise<Cart> {
+  const data = await authFetch<ApiCart>("/api/cart/items", {
+    method: "POST",
+    body: JSON.stringify({ productId, quantity }),
+    ...withAuth(token),
+  });
+  return mapCart(data);
+}
+
+export async function updateCartItemQuantity(
+  token: string,
+  itemId: string,
+  quantity: number
+): Promise<Cart> {
+  const data = await authFetch<ApiCart>(`/api/cart/items/${itemId}`, {
+    method: "PATCH",
+    body: JSON.stringify({ quantity }),
+    ...withAuth(token),
+  });
+  return mapCart(data);
+}
+
+export async function removeCartItem(token: string, itemId: string): Promise<Cart> {
+  const data = await authFetch<ApiCart>(`/api/cart/items/${itemId}`, {
+    method: "DELETE",
+    ...withAuth(token),
+  });
+  return mapCart(data);
+}
+
+export async function clearCart(token: string): Promise<Cart> {
+  const data = await authFetch<ApiCart>("/api/cart", {
+    method: "DELETE",
+    ...withAuth(token),
+  });
+  return mapCart(data);
 }

@@ -4,6 +4,7 @@ import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
 import ProductGallery from "@/components/ProductGallery";
 import WhatsAppOrderButton from "@/components/WhatsAppOrderButton";
+import AddToCartForm from "@/components/AddToCartForm";
 import ProductCard from "@/components/ProductCard";
 import SectionHeading from "@/components/SectionHeading";
 import { getProduct, getRelatedProducts } from "@/lib/products";
@@ -96,7 +97,8 @@ export default async function ProductDetailPage({
             {product.description}
           </p>
 
-          <div className="mt-8">
+          <div className="mt-8 space-y-3">
+            <AddToCartForm product={product} />
             <WhatsAppOrderButton productName={product.name} />
           </div>
 

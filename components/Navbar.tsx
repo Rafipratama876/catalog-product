@@ -4,9 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { HiMenu, HiX } from "react-icons/hi";
+import { HiMenu, HiX, HiOutlineShoppingBag } from "react-icons/hi";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/components/AuthProvider";
+import { useCart } from "@/components/CartProvider";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -20,6 +21,7 @@ const NAV_LINKS = [
 export default function Navbar() {
   const pathname = usePathname();
   const { user, isLoading, logout } = useAuth();
+  const { cart, toggleCart } = useCart();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -85,38 +87,54 @@ export default function Navbar() {
           })}
         </ul>
 
-        <div className="hidden lg:flex items-center gap-3">
-          {!isLoading && user ? (
-            <>
-              <span className="text-sm text-ivory/80">Hi, {user.name.split(" ")[0]}</span>
-              <button
-                type="button"
-                onClick={logout}
-                className="btn-outline !px-5 !py-2.5 text-xs"
-              >
-                Logout
-              </button>
-            </>
-          ) : (
-            <>
-              <Link href="/login" className="btn-outline !px-5 !py-2.5 text-xs">
-                Login
-              </Link>
-              <Link href="/register" className="btn-primary !px-5 !py-2.5 text-xs">
-                Register
-              </Link>
-            </>
-          )}
-        </div>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            aria-label={`Open cart${cart.totalItems > 0 ? ` (${cart.totalItems} items)` : ""}`}
+            onClick={toggleCart}
+            className="relative text-ivory/80 hover:text-brass transition-colors text-xl p-2"
+          >
+            <HiOutlineShoppingBag />
+            {cart.totalItems > 0 && (
+              <span className="absolute -top-0.5 -right-0.5 flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-brass text-canvas text-[10px] font-mono font-semibold">
+                {cart.totalItems > 99 ? "99+" : cart.totalItems}
+              </span>
+            )}
+          </button>
 
-        <button
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-          className="lg:hidden text-ivory text-2xl p-2 -mr-2"
-        >
-          {open ? <HiX /> : <HiMenu />}
-        </button>
+          <div className="hidden lg:flex items-center gap-3">
+            {!isLoading && user ? (
+              <>
+                <span className="text-sm text-ivory/80">Hi, {user.name.split(" ")[0]}</span>
+                <button
+                  type="button"
+                  onClick={logout}
+                  className="btn-outline !px-5 !py-2.5 text-xs"
+                >
+                  Logout
+                </button>
+              </>
+            ) : (
+              <>
+                <Link href="/login" className="btn-outline !px-5 !py-2.5 text-xs">
+                  Login
+                </Link>
+                <Link href="/register" className="btn-primary !px-5 !py-2.5 text-xs">
+                  Register
+                </Link>
+              </>
+            )}
+          </div>
+
+          <button
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+            className="lg:hidden text-ivory text-2xl p-2 -mr-2"
+          >
+            {open ? <HiX /> : <HiMenu />}
+          </button>
+        </div>
       </nav>
 
       <AnimatePresence>

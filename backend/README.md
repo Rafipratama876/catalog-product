@@ -22,6 +22,8 @@ existing login page.
 | `specifications`  | ordered label/value spec rows per product                     |
 | `gallery_items`   | matches `GalleryItem` type                                    |
 | `users`           | email/password accounts for the login page (`CUSTOMER`/`ADMIN`) |
+| `carts`           | one per user, created on first cart interaction                |
+| `cart_items`      | product + quantity rows in a user's cart                       |
 
 ## Running with Docker (recommended)
 
@@ -66,8 +68,10 @@ npm run dev                 # starts the API on http://localhost:4000
 
 ## API reference
 
-All list/detail endpoints are public. Write endpoints require a Bearer token from a user with
-`role = ADMIN` (the seed script creates one — see below).
+All list/detail endpoints are public. Write endpoints on products/collections/gallery require a
+Bearer token from a user with `role = ADMIN` (the seed script creates one — see below). Cart
+endpoints require a Bearer token from **any** logged-in user (customer or admin) — the cart
+belongs to whoever is authenticated.
 
 ### Auth
 | Method | Path              | Body                                | Notes                       |
@@ -103,6 +107,32 @@ All list/detail endpoints are public. Write endpoints require a Bearer token fro
 | POST   | `/api/gallery`            | admin | |
 | PUT    | `/api/gallery/:slug`      | admin | |
 | DELETE | `/api/gallery/:slug`      | admin | |
+
+### Cart
+| Method | Path                    | Auth  | Body | Notes |
+|--------|---------------------------|-------|------|-------|
+| GET    | `/api/cart`               | user  | — | Creates an empty cart on first call |
+| POST   | `/api/cart/items`         | user  | `{ productId, quantity? }` | Adds a product, or increases quantity if already in the cart |
+| PATCH  | `/api/cart/items/:itemId` | user  | `{ quantity }` | Sets an exact quantity; `0` removes the item |
+| DELETE | `/api/cart/items/:itemId` | user  | — | Removes one item |
+| DELETE | `/api/cart`               | user  | — | Empties the cart |
+
+Every cart response looks like:
+```json
+{
+  "id": "cart_...",
+  "items": [
+    {
+      "id": "cartitem_...",
+      "quantity": 2,
+      "product": { "id": "...", "slug": "...", "code": "RH-001", "name": "...", "price": 4850000, "image": "https://..." },
+      "lineTotal": 9700000
+    }
+  ],
+  "totalItems": 2,
+  "totalPrice": 9700000
+}
+```
 
 ## Seeded admin account
 

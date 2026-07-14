@@ -8,6 +8,7 @@ import authRoutes from "./routes/auth";
 import productRoutes from "./routes/products";
 import collectionRoutes from "./routes/collections";
 import galleryRoutes from "./routes/gallery";
+import cartRoutes from "./routes/cart";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler";
 
 const app = express();
@@ -33,6 +34,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/collections", collectionRoutes);
 app.use("/api/gallery", galleryRoutes);
+app.use("/api/cart", cartRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

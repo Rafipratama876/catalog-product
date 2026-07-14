@@ -15,6 +15,19 @@ export function buildWhatsAppLink(productName?: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
+export function buildWhatsAppCartLink(
+  items: { name: string; quantity: number; price: number }[],
+  totalPrice: number
+): string {
+  const lines = items
+    .map((i) => `${i.quantity}x ${i.name} — ${formatIDR(i.price * i.quantity)}`)
+    .join("\n");
+  const message = `Hello, I'd like to order the following:\n\n${lines}\n\nTotal: ${formatIDR(
+    totalPrice
+  )}\n\nCan you help me proceed with this order?`;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
 export function cn(...classes: (string | false | null | undefined)[]) {
   return classes.filter(Boolean).join(" ");
 }
